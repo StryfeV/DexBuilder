@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -47,10 +48,13 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.activity.compose)
-    implementation("com.squareup.retrofit2:retrofit:2.11.0") // retrofit making rest api call to pokeapi
-    implementation("com.squareup.retrofit2:converter-gson:2.11.0") //Gson converter turns pokeapi json into kt data class
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1") //coroutines lets api call run in backgroud
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0") //viewmodel for compose
+    implementation("com.squareup.retrofit2:retrofit:3.0.0") // retrofit making rest api call to pokeapi
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation(libs.androidx.lifecycle.viewmodel.ktx) //Gson converter turns pokeapi json into kt data class
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0") //coroutines lets api call run in backgroud
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1") //viewmodel for compose
+    implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.runtime)
     implementation(libs.material)

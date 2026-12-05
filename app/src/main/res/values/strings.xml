@@ -9,5 +9,26 @@
     <string name="pokedex_number_prefix">#</string>
     <string name="pokedex_error">Could not load the Pokédex. Check your internet connection.</string>
     <string name="button_retry">Try again</string>
+    <string name="pokemon_details_error">Failed to load Pokemon details. Check your internet connection and try again.</string>
+    <string name="moves_label">Moves</string>
+    <string name="pokemon_details_title">Pokemon Details</string>
+    <string name="add_to_team">Add to Team</string>
+    <string name="error_team_name_empty">Team name cannot be empty.</string>
+    <string name="error_team_name_too_long">Please keep the team name under 100 words.\n</string>
+    <string name="error_team_name_duplicate">A team with that name already exists.</string>
+    <string name="rename_team_title">Rename Team\n</string>
+    <string name="new_team_title">New Team</string>
+    <string name="team_name_label">Team Name</string>
+    <string name="save">save</string>
+    <string name="cancel">cancel</string>
+    <string name="edit_team">Edit team</string>
+    <string name="delete_team">Delete Team</string>
+    <string name="add_team">Add team</string>
+    <string name="weight_value">Weight: %1$.1f kg</string>
+    <string name="height_value">Height: %1$.1f m</string>
+    <string name="weak_to_label">Weak to:</string>
+    <string name="resistances_label">Resistances:</string>
+    <string name="favourite">favourite this pokemon</string>
+    <string name="back">go back</string>
 </resources>
 

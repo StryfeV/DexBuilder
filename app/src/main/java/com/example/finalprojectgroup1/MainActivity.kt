@@ -1,20 +1,26 @@
 package com.example.finalprojectgroup1
 
 import android.os.Bundle
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.finalprojectgroup1.features.teamspage.TeamScreen
+
+import com.example.finalprojectgroup1.features.pokemondetails.PokemonDetailsScreen
+
+
+// had to switch to this from the old xml views one, putting in my screens for testing
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        setContent {
+            // TODO: (nav) replace TeamScreen() with the NavHost
+            // i had to remove the old empty views activity screen so this is here for now, when you do nav just remove these
+            //  TeamScreen() is a temporary placeholder so the app runs
+            //PokemonDetailsScreen(name = "venusaur", onBackClick = {})
+            // TeamScreen()
         }
     }
 }
