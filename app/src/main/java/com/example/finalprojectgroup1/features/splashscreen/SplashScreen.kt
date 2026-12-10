@@ -18,15 +18,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.finalprojectgroup1.R
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun SplashScreen(modifier: Modifier = Modifier) {
 
-    val dexFont = FontFamily(
-        Font(R.font.dexbuilder_font)
-    )
+    //val dexFont = FontFamily(
+        //Font(R.font.dexbuilder_font)
+
+    //)
+    val dexFont = FontFamily.Default   // TEMP until the font file is pushed
 
     Box(
         modifier = modifier.fillMaxSize(),

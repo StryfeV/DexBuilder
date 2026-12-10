@@ -5,6 +5,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteOpenHelper
 import android.database.sqlite.SQLiteDatabase
 import com.example.finalprojectgroup1.data.model.Team
+import com.example.finalprojectgroup1.data.model.TeamMember
 
 
 class TeamsDbHelper(context: Context):
@@ -29,7 +30,7 @@ class TeamsDbHelper(context: Context):
     fun insertTeam(team: Team): Long{
         val values = ContentValues().apply {
             put("name", team.name)
-            put("pokemon", team.pokemon.joinToString {","})
+            put("pokemon", team.members.joinToString(",") { "${it.name}:${it.level}" })
         }
         return writableDatabase.insert("Teams", null, values)
     }
@@ -43,9 +44,16 @@ class TeamsDbHelper(context: Context):
                 Team(
                     id = cursor.getLong(cursor.getColumnIndexOrThrow("id")),
                     name = cursor.getString(cursor.getColumnIndexOrThrow("name")),
-                    pokemon = cursor.getString(cursor.getColumnIndexOrThrow("pokemon"))
+                    members = cursor.getString(cursor.getColumnIndexOrThrow("pokemon"))
                         .split(",")
                         .filter { it.isNotBlank() }
+                        .map { entry ->
+                            val parts = entry.split(":")
+                            TeamMember(
+                                parts[0],
+                                parts.getOrNull(1)?.toIntOrNull() ?: 1
+                            )   // no level saved -> 1
+                        }
                 )
             )
         }
@@ -58,7 +66,7 @@ class TeamsDbHelper(context: Context):
         val db = writableDatabase
         val values = ContentValues().apply {
             put("name", team.name)
-            put("pokemon", team.pokemon.joinToString(","))
+            put("pokemon", team.members.joinToString(",") { "${it.name}:${it.level}" })
         }
         val rows = db.update("Teams", values, "id = ?", arrayOf(team.id.toString()))
         db.close()
@@ -69,5 +77,8 @@ class TeamsDbHelper(context: Context):
         val db = writableDatabase
         db.delete("Teams", "id = ?", arrayOf(id.toString()))
         db.close()
+    }
+    fun getTeamById(id: Long): Team? {
+        return getAllTeams().firstOrNull { it.id == id }
     }
 }

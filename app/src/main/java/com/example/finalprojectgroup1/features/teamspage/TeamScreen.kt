@@ -96,7 +96,7 @@ fun TeamScreen(
             items(viewModel.teams) { team ->
                 TeamRow(
                     name = team.name,
-                    members = team.pokemon.joinToString(", "),
+                    members = team.members.joinToString(", ") { "${it.name} - Lvl ${it.level}" },
                     onEditClick = { viewModel.openRenameDialog(team) },
                     onDeleteClick = { viewModel.deleteTeam(team) }
                 )
