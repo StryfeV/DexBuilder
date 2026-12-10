@@ -4,12 +4,13 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import com.example.finalprojectgroup1.features.editteam.EditTeamScreen
 import com.example.finalprojectgroup1.features.teamspage.TeamScreen
 
 import com.example.finalprojectgroup1.features.pokemondetails.PokemonDetailsScreen
 
 
-// had to switch to this from the old xml views one, putting in my screens for testing
+// had to switch to this from the old XML views one, putting in my screens for testing
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,6 +22,7 @@ class MainActivity : AppCompatActivity() {
             //  TeamScreen() is a temporary placeholder so the app runs
             //PokemonDetailsScreen(name = "venusaur", onBackClick = {})
             // TeamScreen()
+            EditTeamScreen(teamId = 1, onBackClick = {}, onSaved = {})
         }
     }
 }

@@ -9,7 +9,7 @@
     <string name="pokedex_number_prefix">#</string>
     <string name="pokedex_error">Could not load the Pokédex. Check your internet connection.</string>
     <string name="button_retry">Try again</string>
-    <string name="pokemon_details_error">Failed to load Pokemon details. Check your internet connection and try again.</string>
+    <string name="pokemon_details_error">Failed to load Pokémon details. Check your internet connection and try again.</string>
     <string name="moves_label">Moves</string>
     <string name="pokemon_details_title">Pokemon Details</string>
     <string name="add_to_team">Add to Team</string>
@@ -19,8 +19,8 @@
     <string name="rename_team_title">Rename Team\n</string>
     <string name="new_team_title">New Team</string>
     <string name="team_name_label">Team Name</string>
-    <string name="save">save</string>
-    <string name="cancel">cancel</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
     <string name="edit_team">Edit team</string>
     <string name="delete_team">Delete Team</string>
     <string name="add_team">Add team</string>
@@ -30,5 +30,20 @@
     <string name="resistances_label">Resistances:</string>
     <string name="favourite">favourite this pokemon</string>
     <string name="back">go back</string>
+    <string name="error_team_full">Can\'t add %1$s. Team is full</string>
+    <string name="error_already_on_team">%1$s is already on this team</string>
+    <string name="error_invalid_level">Level must be between 1 and 100</string>
+    <string name="error_empty_pokemon_name">Enter a Pokémon name</string>
+    <string name="edit_team_title">Edit Team</string>
+    <string name="team_members_label">Team Members</string>
+    <string name="pokemon_label">Pokémon</string>
+    <string name="level_label">Level (1-100)</string>
+    <string name="add_member">Add to Team</string>
+    <string name="save_team">Save Team</string>
+    <string name="remove_member">Remove from team</string>
+    <string name="edit_teamtitle">Edit Team</string>
+    <string name="level_text">- Lvl</string>
+    <string name="close_button">Close button</string>
+    <string name="error_warning_icon">Error warning icon</string>
 </resources>
 
