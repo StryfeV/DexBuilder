@@ -37,7 +37,7 @@
     <string name="edit_team_title">Edit Team</string>
     <string name="team_members_label">Team Members</string>
     <string name="pokemon_label">Pokémon</string>
-    <string name="level_label">Level (1-100)</string>
+    <string name="level_label">Level (1–100)</string>
     <string name="add_member">Add to Team</string>
     <string name="save_team">Save Team</string>
     <string name="remove_member">Remove from team</string>
@@ -45,5 +45,7 @@
     <string name="level_text">- Lvl</string>
     <string name="close_button">Close button</string>
     <string name="error_warning_icon">Error warning icon</string>
+    <string name="add_to_team_title">Add %1$s to a team</string>
+    <string name="no_teams_yet">You don\'t have any teams yet. Create one on the Teams page first.</string>
 </resources>
 

@@ -11,7 +11,7 @@ import com.example.finalprojectgroup1.data.remote.RetrofitInstance
 import kotlinx.coroutines.launch
 
 // ViewModel for the pokedex page -- loads pokemon from pokeapi and allows search
-class PokedexViewModel : ViewModel() {
+class FavoriteViewModel : ViewModel() {
 
     // every pokemon returned by the api
     var pokemonList by mutableStateOf<List<PokedexEntry>>(emptyList())

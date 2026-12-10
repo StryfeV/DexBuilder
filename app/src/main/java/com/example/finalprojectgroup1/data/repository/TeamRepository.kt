@@ -11,19 +11,26 @@ class TeamRepository(private val dbHelper: TeamsDbHelper) {
 
     fun addTeam(team: Team): Long {
         val id = dbHelper.insertTeam(team)
-        // TODO: also save to firestore
+        syncToFirestore(team.copy(id = id))
         return id
     }
 
     fun updateTeam(team: Team) {
         dbHelper.updateTeam(team)
-        // TODO: also update in firestore
+        syncToFirestore(team)
     }
 
     fun deleteTeam(id: Long) {
         dbHelper.deleteTeam(id)
-        // TODO: also delete from firestore
+        firestore.document(id.toString()).delete()
     }
-
     fun getTeamById(id: Long): Team? = dbHelper.getTeamById(id)
+
+    private fun syncToFirestore(team: Team){
+        val data = mapOf(
+            "name" to team.name,
+            "members" to team.members.map { mapOf("name" to it.name, "level" to it.level)}
+        )
+        firestore.document(team.id.toString()).set(data)
+    }
 }

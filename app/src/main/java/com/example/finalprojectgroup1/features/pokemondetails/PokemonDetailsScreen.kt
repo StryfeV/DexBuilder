@@ -144,7 +144,7 @@ fun PokemonDetailsScreen(
 
                 // button -- fixed at bottom
                 Button(
-                    onClick = {},
+                    onClick = {viewModel.openAddDialog()},
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3F51B5)),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -153,6 +153,19 @@ fun PokemonDetailsScreen(
                     Icon(Icons.Default.Add, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.add_to_team))
+                }
+                if (viewModel.showAddDialog) {
+                    AddToTeamDialog(
+                        pokemonName = pokemon.name,
+                        teams = viewModel.teams,
+                        selectedTeamId = viewModel.selectedTeamId,
+                        level = viewModel.levelInput,
+                        error = viewModel.addError,
+                        onTeamSelected = viewModel::selectTeam,
+                        onLevelChange = viewModel::onLevelChanged,
+                        onConfirm = { viewModel.confirmAdd(pokemon.name) },
+                        onDismiss = viewModel::dismissAddDialog
+                    )
                 }
             }
         }

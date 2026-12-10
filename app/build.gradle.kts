@@ -55,6 +55,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1") //viewmodel for compose
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-firestore")
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.runtime)
     implementation(libs.material)

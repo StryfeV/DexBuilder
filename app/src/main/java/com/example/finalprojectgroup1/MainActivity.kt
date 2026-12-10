@@ -20,9 +20,9 @@ class MainActivity : AppCompatActivity() {
             // TODO: (nav) replace TeamScreen() with the NavHost
             // i had to remove the old empty views activity screen so this is here for now, when you do nav just remove these
             //  TeamScreen() is a temporary placeholder so the app runs
-            //PokemonDetailsScreen(name = "venusaur", onBackClick = {})
+            PokemonDetailsScreen(name = "venusaur", onBackClick = {})
             // TeamScreen()
-            EditTeamScreen(teamId = 1, onBackClick = {}, onSaved = {})
+            //EditTeamScreen(teamId = 1, onBackClick = {}, onSaved = {})
         }
     }
 }
