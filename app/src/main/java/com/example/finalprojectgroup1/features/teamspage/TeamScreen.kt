@@ -23,12 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.finalprojectgroup1.R
 
-// last time i ever do two full files in a day, my brain hurts
-// to whoever is doing navigation - everything is set up u just gotta connect the team pages and the clicks
-// i think
-// please remove these comments if you see them in the word doc unless its me who is pasting it - marianne
-// // TODO: (nav) add TeamScreen() as the "teams" route in NavHost (bottom bar Teams tab)
-////  pass onBackClick = { navController.popBackStack() }
 @Composable
 fun TeamRow(
     name: String,
@@ -72,6 +66,7 @@ fun TeamRow(
 @Composable
 fun TeamScreen(
     modifier: Modifier = Modifier,
+    onEditTeam: (Long) -> Unit = {},
     viewModel: TeamsViewModel = viewModel()
 ){
     Scaffold(
@@ -97,7 +92,7 @@ fun TeamScreen(
                 TeamRow(
                     name = team.name,
                     members = team.members.joinToString(", ") { "${it.name} - Lvl ${it.level}" },
-                    onEditClick = { viewModel.openRenameDialog(team) },
+                    onEditClick = { onEditTeam(team.id) },
                     onDeleteClick = { viewModel.deleteTeam(team) }
                 )
             }
