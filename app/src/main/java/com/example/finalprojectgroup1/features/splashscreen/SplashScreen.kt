@@ -1,7 +1,6 @@
 package com.example.finalprojectgroup1.features.splashscreen
 
-//: to do splashscreen - Aaron
-//: Have to update
+//: TO DO: Still have to make look nicer
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -23,12 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 @Composable
 fun SplashScreen(modifier: Modifier = Modifier) {
 
-    //val dexFont = FontFamily(
-        //Font(R.font.dexbuilder_font)
-
-    //)
-    val dexFont = FontFamily.Default   // TEMP until the font file is pushed
-
+    val dexFont = FontFamily.SansSerif  
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
