@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx) //Gson converter turns pokeapi json into kt data class
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0") //coroutines lets api call run in backgroud
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1") //viewmodel for compose
+    implementation(libs.androidx.navigation.compose)
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-firestore")
