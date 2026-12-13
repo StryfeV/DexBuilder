@@ -1,7 +1,5 @@
 package com.example.finalprojectgroup1.features.splashscreen
 
-//: TO DO: Still have to make look nicer
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
