@@ -1,34 +1,53 @@
-package com.example.finalprojectgroup1.features.pokedex
+package com.example.finalprojectgroup1.features.profilepage
 
+import android.app.Application
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.finalprojectgroup1.R
+import com.example.finalprojectgroup1.data.dbHelpers.TeamsDbHelper
 import com.example.finalprojectgroup1.data.model.PokedexEntry
 import com.example.finalprojectgroup1.data.remote.RetrofitInstance
+import com.example.finalprojectgroup1.data.repository.TeamRepository
 import kotlinx.coroutines.launch
 
-// ViewModel for the pokedex page -- loads pokemon from pokeapi and allows search
-class ProfileViewModel : ViewModel() {
+// ViewModel for the profile page. loads and manages trainer details, statistics, and favorite pokemon
+class ProfileViewModel(application: Application) : AndroidViewModel(application) {
 
-    // every pokemon returned by the api
+    private val teamRepository = TeamRepository(TeamsDbHelper(application))
+
+    // trainer profile username
+    var username by mutableStateOf("Pokémon Trainer")
+        private set
+
+    // trainer rank / title
+    var trainerTitle by mutableStateOf("Dex Collector")
+        private set
+
+    // total number of saved teams
+    var totalTeams by mutableIntStateOf(0)
+        private set
+
+    // list of pokemon entries returned by the api
     var pokemonList by mutableStateOf<List<PokedexEntry>>(emptyList())
         private set
 
-    // search -- value set to empty
+    // search query -- value defaults to empty string
     var searchQuery by mutableStateOf("")
         private set
 
-    // true while api call is running
+    // true while api call or data loading is running
     var isLoading by mutableStateOf(false)
         private set
 
+    // holds error message string resource ID if loading fails
     var errorMessage by mutableStateOf<Int?>(null)
         private set
 
-    //filter list --- all pokemon or ones matching search
+    // filter list --- returns pokemon matching current search query
     val filteredPokemon: List<PokedexEntry>
         get() {
             if (searchQuery.isBlank()) {
@@ -36,29 +55,40 @@ class ProfileViewModel : ViewModel() {
             }
             val results = mutableListOf<PokedexEntry>()
             for (pokemon in pokemonList) {
-                if (pokemon.name.contains(searchQuery)) {
+                if (pokemon.name.contains(searchQuery, ignoreCase = true)) {
                     results += pokemon
                 }
             }
             return results
         }
 
-    // pokedex loads when viewmodel is created
+    // profile data loads when viewmodel is created
     init {
-        loadPokemon()
+        loadProfileData()
     }
 
-    // update search
+    // update search query text as user types
     fun onSearchQueryChanged(newValue: String) {
         searchQuery = newValue
     }
 
-    // calling api and building list
-    fun loadPokemon() {
+    // update trainer username
+    fun updateUsername(newName: String) {
+        if (newName.isNotBlank()) {
+            username = newName
+        }
+    }
+
+    // load trainer profile information, team stats, and pokemon list
+    fun loadProfileData() {
         viewModelScope.launch {
             isLoading = true
             errorMessage = null
             try {
+                // fetch team count from local repository
+                totalTeams = teamRepository.getAllTeams().size
+
+                // fetch pokemon entries from pokeapi
                 val response = RetrofitInstance.api.getPokemonList()
                 val entries = mutableListOf<PokedexEntry>()
                 var number = 1
@@ -70,7 +100,9 @@ class ProfileViewModel : ViewModel() {
             } catch (e: Exception) {
                 // no internet or api failed
                 errorMessage = R.string.pokedex_error
-            } finally {isLoading = false}
+            } finally {
+                isLoading = false
+            }
         }
     }
 }
