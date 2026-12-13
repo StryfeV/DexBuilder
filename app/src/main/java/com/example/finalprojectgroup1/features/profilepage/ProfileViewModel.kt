@@ -14,17 +14,21 @@ import com.example.finalprojectgroup1.data.remote.RetrofitInstance
 import com.example.finalprojectgroup1.data.repository.TeamRepository
 import kotlinx.coroutines.launch
 
-// ViewModel for the profile page. loads and manages trainer details, statistics, and favorite pokemon
+// ViewModel for the profile page. loads and manages trainer details, statistics, description, and edit state
 class ProfileViewModel(application: Application) : AndroidViewModel(application) {
 
     private val teamRepository = TeamRepository(TeamsDbHelper(application))
 
     // trainer profile username
-    var username by mutableStateOf("Pokémon Trainer")
+    var username by mutableStateOf("Pokemon Trainer 123")
         private set
 
     // trainer rank / title
     var trainerTitle by mutableStateOf("Dex Collector")
+        private set
+
+    // trainer description / bio
+    var bio by mutableStateOf("Users bio... Something something something")
         private set
 
     // total number of saved teams
@@ -47,6 +51,19 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
     var errorMessage by mutableStateOf<Int?>(null)
         private set
 
+    // --- Profile Editing State ---
+    var showEditDialog by mutableStateOf(false)
+        private set
+
+    var editUsernameInput by mutableStateOf("")
+        private set
+
+    var editTitleInput by mutableStateOf("")
+        private set
+
+    var editBioInput by mutableStateOf("")
+        private set
+
     // filter list --- returns pokemon matching current search query
     val filteredPokemon: List<PokedexEntry>
         get() {
@@ -67,16 +84,49 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
         loadProfileData()
     }
 
+    // refresh saved team count from local repository
+    fun refreshStats() {
+        totalTeams = teamRepository.getAllTeams().size
+    }
+
     // update search query text as user types
     fun onSearchQueryChanged(newValue: String) {
         searchQuery = newValue
     }
 
-    // update trainer username
-    fun updateUsername(newName: String) {
-        if (newName.isNotBlank()) {
-            username = newName
+    // Edit Dialog Actions
+    fun openEditDialog() {
+        editUsernameInput = username
+        editTitleInput = trainerTitle
+        editBioInput = bio
+        showEditDialog = true
+    }
+
+    fun dismissEditDialog() {
+        showEditDialog = false
+    }
+
+    fun onEditUsernameChanged(newValue: String) {
+        editUsernameInput = newValue
+    }
+
+    fun onEditTitleChanged(newValue: String) {
+        editTitleInput = newValue
+    }
+
+    fun onEditBioChanged(newValue: String) {
+        editBioInput = newValue
+    }
+
+    fun saveProfile() {
+        if (editUsernameInput.isNotBlank()) {
+            username = editUsernameInput.trim()
         }
+        if (editTitleInput.isNotBlank()) {
+            trainerTitle = editTitleInput.trim()
+        }
+        bio = editBioInput.trim()
+        showEditDialog = false
     }
 
     // load trainer profile information, team stats, and pokemon list
@@ -85,8 +135,8 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
             isLoading = true
             errorMessage = null
             try {
-                // fetch team count from local repository
-                totalTeams = teamRepository.getAllTeams().size
+                // refresh team count from local repository
+                refreshStats()
 
                 // fetch pokemon entries from pokeapi
                 val response = RetrofitInstance.api.getPokemonList()

@@ -151,12 +151,14 @@ fun AppNavigation() {
                 )
             }
 
+            //
             composable(
                 route = "editTeam/{teamId}",
                 arguments = listOf(navArgument("teamId") { type = NavType.LongType })
             ) { entry ->
                 val teamId = requireNotNull(entry.arguments?.getLong("teamId"))
 
+                // Self explanatory
                 EditTeamScreen(
                     teamId = teamId,
                     onBackClick = { navController.popBackStack() },
