@@ -13,9 +13,11 @@ import kotlinx.coroutines.launch
 // ViewModel for the favorite page -- loads and manages the user's favorite pokemon
 class FavoriteViewModel : ViewModel() {
 
-    // list of favorite pokemon entries returned by the api
+    // list of favorited pokemon entries
     var pokemonList by mutableStateOf<List<PokedexEntry>>(emptyList())
         private set
+
+    private var allPokemon by mutableStateOf<List<PokedexEntry>>(emptyList())
 
     // set of favorite pokemon names for quick lookups
     private var favoriteNames by mutableStateOf<Set<String>>(emptySet())
@@ -62,16 +64,15 @@ class FavoriteViewModel : ViewModel() {
         return favoriteNames.contains(pokemonName.lowercase())
     }
 
-    // add or remove a pokemon entry from the user's favorites
-    fun toggleFavorite(entry: PokedexEntry) {
-        val nameLower = entry.name.lowercase()
+    // add or remove a pokemon from the user's favorites
+    fun toggleFavorite(pokemonName: String) {
+        val nameLower = pokemonName.lowercase()
         if (favoriteNames.contains(nameLower)) {
             favoriteNames = favoriteNames - nameLower
-            pokemonList = pokemonList.filter { it.name.lowercase() != nameLower }
         } else {
             favoriteNames = favoriteNames + nameLower
-            pokemonList = pokemonList + entry
         }
+        pokemonList = allPokemon.filter { it.name.lowercase() in favoriteNames }
     }
 
     // calling api to fetch initial list of favorite pokemon
@@ -87,8 +88,8 @@ class FavoriteViewModel : ViewModel() {
                     entries += PokedexEntry(number, pokemon.name)
                     number++
                 }
-                pokemonList = entries
-                favoriteNames = entries.map { it.name.lowercase() }.toSet()
+                allPokemon = entries
+                pokemonList = entries.filter { it.name.lowercase() in favoriteNames }
             } catch (e: Exception) {
                 // no internet or api failed
                 errorMessage = R.string.pokedex_error
